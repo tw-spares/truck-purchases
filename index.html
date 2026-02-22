@@ -22,11 +22,10 @@
             --lvl3: #00897B;
             --lvl4: #F57C00;
         }
-
-        body { 
-            font-family: 'IBM Plex Sans Arabic', sans-serif; 
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
             background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
-            color: var(--text); 
+            color: var(--text);
             min-height: 100vh;
             overscroll-behavior: none;
         }
@@ -54,45 +53,44 @@
         .header-box h1 { font-family: 'Tajawal', sans-serif; font-size: 20px; font-weight: 800; }
         .header-box p { opacity: 0.9; font-size: 13px; margin-top: 4px; }
 
-        /* ===== STATS ===== */
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        /* ===== STATS — 3 cards ===== */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         .stat-card { background: white; padding: 15px; border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid transparent; transition: 0.2s; cursor: pointer; }
         .stat-card:active { transform: scale(0.95); }
-        .stat-card.total { border-color: var(--primary); }
-        .stat-card.red { border-color: var(--critical); }
+        .stat-card.red    { border-color: var(--critical); }
+        .stat-card.black  { border-color: #222; }
         .stat-card.yellow { border-color: var(--warning); }
-        .stat-card.green { border-color: var(--success); }
-        .stat-icon { font-size: 22px; margin-bottom: 8px; display: block; }
-        .stat-num { font-size: 24px; font-weight: 800; display: block; font-family: 'Tajawal'; }
+        .stat-icon  { font-size: 22px; margin-bottom: 8px; display: block; }
+        .stat-num   { font-size: 24px; font-weight: 800; display: block; font-family: 'Tajawal'; }
         .stat-label { font-size: 12px; color: var(--gray); }
 
         /* ===== GROUP CARDS ===== */
         .group-card { background: white; border-radius: 20px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border-right: 6px solid #eee; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
         .group-card:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         .group-card.critical { border-right-color: var(--critical); }
-        .group-card.warning { border-right-color: var(--warning); }
-        .group-card.success { border-right-color: var(--success); }
-        
+        .group-card.warning  { border-right-color: var(--warning); }
+        .group-card.zero     { border-right-color: #222; }
+
         .group-card-body { padding: 16px 18px; }
         .group-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
         .group-name { font-weight: 700; font-size: 15px; max-width: 70%; }
         .group-badge { padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; }
         .group-badge.critical { background: #FFF0F0; color: var(--critical); }
-        .group-badge.warning { background: #FFF9E6; color: #B28100; }
-        .group-badge.success { background: #E6FFF0; color: var(--success); }
-        
+        .group-badge.warning  { background: #FFF9E6; color: #B28100; }
+        .group-badge.zero     { background: #f0f0f0; color: #222; }
+
         .group-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
         .meta-chip { background: #f0f4f8; padding: 3px 10px; border-radius: 6px; font-size: 11px; color: var(--gray); }
         .meta-chip strong { color: var(--text); }
 
         .group-stats { display: flex; justify-content: space-between; background: var(--bg); padding: 10px 14px; border-radius: 12px; text-align: center; }
         .gstat { flex: 1; }
-        .gstat span { display: block; font-size: 10px; color: var(--gray); margin-bottom: 2px; }
+        .gstat span   { display: block; font-size: 10px; color: var(--gray); margin-bottom: 2px; }
         .gstat strong { font-size: 15px; font-weight: 800; }
 
         /* ===== GROUP DETAIL PAGE ===== */
         .back-btn { display: flex; align-items: center; gap: 8px; background: white; border: none; padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); font-family: 'IBM Plex Sans Arabic', sans-serif; color: var(--primary); }
-        
+
         .group-info-card { background: linear-gradient(135deg, #0052CC, #003D99); border-radius: 20px; padding: 22px; color: white; margin-bottom: 16px; }
         .group-info-card h2 { font-family: 'Tajawal', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
         .group-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
@@ -102,28 +100,19 @@
 
         .level-section { margin-bottom: 14px; }
         .level-header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; }
-        .level-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .level-dot   { width: 10px; height: 10px; border-radius: 50%; }
         .level-title { font-weight: 700; font-size: 13px; }
 
+        /* item card — specified fields only */
         .item-row { background: white; border-radius: 14px; padding: 14px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-        .item-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .item-code { font-size: 11px; color: var(--primary); font-weight: 700; background: #EEF4FF; padding: 3px 8px; border-radius: 6px; }
-        .item-brand-badge { font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
-        .item-ref-num { font-size: 11px; color: var(--gray); font-family: monospace; background: #f5f7fa; padding: 2px 8px; border-radius: 4px; }
-        .item-stock-row { display: flex; gap: 8px; margin-top: 8px; }
-        .stock-chip { flex: 1; text-align: center; background: var(--bg); border-radius: 8px; padding: 7px 5px; }
-        .stock-chip span { display: block; font-size: 9px; color: var(--gray); }
-        .stock-chip strong { font-size: 13px; }
-
-        /* ===== LEVEL COLORS ===== */
-        .lvl-1 { color: var(--lvl1); }
-        .lvl-2 { color: var(--lvl2); }
-        .lvl-3 { color: var(--lvl3); }
-        .lvl-4 { color: var(--lvl4); }
-        .lvl-1-bg { background: #F3E5F5; }
-        .lvl-2-bg { background: #E8F0FE; }
-        .lvl-3-bg { background: #E0F2F1; }
-        .lvl-4-bg { background: #FFF3E0; }
+        .item-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .item-code       { font-size: 11px; color: var(--primary); font-weight: 700; background: #EEF4FF; padding: 3px 8px; border-radius: 6px; }
+        .item-brand-badge{ font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+        .item-ref-num    { font-size: 11px; color: var(--gray); font-family: monospace; background: #f5f7fa; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+        .item-stock-row  { display: flex; gap: 8px; margin-top: 8px; }
+        .stock-chip      { flex: 1; text-align: center; background: var(--bg); border-radius: 8px; padding: 7px 5px; }
+        .stock-chip span   { display: block; font-size: 9px; color: var(--gray); }
+        .stock-chip strong { font-size: 12px; }
 
         /* ===== FILTER TABS ===== */
         .filter-tabs { display: flex; gap: 8px; margin-bottom: 15px; overflow-x: auto; padding: 5px 0; scrollbar-width: none; -ms-overflow-style: none; }
@@ -138,40 +127,69 @@
         .op-card { background: white; border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); cursor: pointer; transition: transform 0.15s; border-right: 5px solid var(--primary); }
         .op-card:active { transform: scale(0.98); }
         .op-card.active-op { border-right-color: var(--success); }
-        .op-card.done-op { border-right-color: var(--gray); opacity: 0.7; }
-        .op-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .op-card.done-op   { border-right-color: var(--gray); opacity: 0.7; }
+        .op-card-head  { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
         .op-card-title { font-weight: 700; font-size: 14px; }
         .op-status-pill { padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; }
-        .op-status-pill.active { background: #E6FFF0; color: var(--success); }
+        .op-status-pill.active  { background: #E6FFF0; color: var(--success); }
         .op-status-pill.pending { background: #EEF4FF; color: var(--primary); }
-        .op-status-pill.done { background: #f0f4f8; color: var(--gray); }
+        .op-status-pill.done    { background: #f0f4f8; color: var(--gray); }
         .op-meta { font-size: 12px; color: var(--gray); display: flex; gap: 12px; flex-wrap: wrap; }
         .op-progress { margin-top: 12px; }
-        .progress-bar-bg { background: #eee; border-radius: 6px; height: 6px; }
+        .progress-bar-bg   { background: #eee; border-radius: 6px; height: 6px; }
         .progress-bar-fill { background: linear-gradient(90deg, #0052CC, #00C853); border-radius: 6px; height: 6px; transition: width 0.4s; }
         .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--gray); margin-top: 4px; }
 
         /* ===== OPERATION DETAIL ===== */
-        .op-group-item { background: white; border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        /* filter bar inside op */
+        .op-filter-wrap { margin-bottom: 14px; }
+        .op-filter-label { font-size: 11px; font-weight: 700; color: var(--gray); margin-bottom: 5px; }
+        .op-filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+        .op-filter-row::-webkit-scrollbar { display: none; }
+        .op-ftab { padding: 7px 14px; background: white; border-radius: 10px; font-size: 12px; cursor: pointer; white-space: nowrap; border: 1px solid #ddd; transition: 0.2s; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .op-ftab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .op-group-item   { background: white; border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .op-group-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .op-group-name { font-weight: 700; font-size: 14px; }
+        .op-group-name   { font-weight: 700; font-size: 14px; }
         .op-group-status { font-size: 11px; padding: 3px 10px; border-radius: 8px; font-weight: 700; }
-        .op-group-status.bought { background: #E6FFF0; color: var(--success); }
+        .op-group-status.bought  { background: #E6FFF0; color: var(--success); }
         .op-group-status.partial { background: #FFF9E6; color: #B28100; }
         .op-group-status.pending { background: #FFF0F0; color: var(--critical); }
 
-        .buy-row { display: flex; align-items: center; gap: 8px; padding: 10px; background: var(--bg); border-radius: 10px; margin-bottom: 6px; }
-        .buy-row-info { flex: 1; }
+        /* buy row — 3 state buttons */
+        .buy-row { display: flex; align-items: flex-start; gap: 8px; padding: 10px; background: var(--bg); border-radius: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+        .buy-row-info { flex: 1; min-width: 130px; }
         .buy-row-name { font-size: 12px; font-weight: 600; }
         .buy-row-meta { font-size: 10px; color: var(--gray); margin-top: 2px; }
-        .qty-input { width: 55px; padding: 8px 6px; border: 2px solid var(--border-light); border-radius: 8px; text-align: center; font-size: 14px; font-weight: 700; font-family: 'IBM Plex Sans Arabic', sans-serif; background: white; }
-        .qty-input:focus { outline: none; border-color: var(--primary); }
-        .not-found-btn { background: none; border: 2px solid #ddd; padding: 6px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; color: var(--gray); white-space: nowrap; font-family: 'IBM Plex Sans Arabic', sans-serif; transition: 0.2s; }
-        .not-found-btn.active { background: #FFF0F0; border-color: var(--critical); color: var(--critical); }
-        .not-found-btn:active { transform: scale(0.95); }
+        .buy-row-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 4px; width: 100%; }
 
-        .save-op-btn { background: linear-gradient(135deg, #00C853, #00A846); color: white; border: none; padding: 15px; border-radius: 14px; width: 100%; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 15px; font-family: 'IBM Plex Sans Arabic', sans-serif; box-shadow: 0 8px 20px rgba(0,200,83,0.3); }
-        .close-op-btn { background: white; color: var(--gray); border: 2px solid #ddd; padding: 13px; border-radius: 14px; width: 100%; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 8px; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .buy-btn { border: 2px solid transparent; padding: 7px 11px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'IBM Plex Sans Arabic', sans-serif; transition: all 0.15s; opacity: 0.5; }
+        .buy-btn:active { transform: scale(0.94); }
+        /* green */
+        .buy-btn.btn-full    { background: #f0fff5; border-color: #b3f0cc; color: #007a38; }
+        .buy-btn.btn-full.sel{ background: var(--success); border-color: var(--success); color: white; opacity: 1; box-shadow: 0 3px 10px rgba(0,200,83,0.35); }
+        /* yellow */
+        .buy-btn.btn-partial    { background: #fffae6; border-color: #ffe080; color: #7a5900; }
+        .buy-btn.btn-partial.sel{ background: var(--warning); border-color: var(--warning); color: #3d2e00; opacity: 1; box-shadow: 0 3px 10px rgba(255,185,0,0.35); }
+        /* red */
+        .buy-btn.btn-none    { background: #fff0f0; border-color: #ffb3b3; color: #b30000; }
+        .buy-btn.btn-none.sel{ background: var(--critical); border-color: var(--critical); color: white; opacity: 1; box-shadow: 0 3px 10px rgba(255,77,77,0.35); }
+
+        /* qty box shown when partial */
+        .qty-box { display: none; align-items: center; gap: 3px; background: white; border: 2px solid var(--primary); border-radius: 10px; padding: 3px 5px; margin-top: 5px; }
+        .qty-box.show { display: flex; }
+        .qty-box input { width: 52px; padding: 5px 3px; border: none; text-align: center; font-size: 14px; font-weight: 700; font-family: 'IBM Plex Sans Arabic', sans-serif; background: transparent; }
+        .qty-box input:focus { outline: none; }
+        .qty-step { background: none; border: none; font-size: 18px; font-weight: 700; color: var(--primary); cursor: pointer; padding: 0 4px; line-height: 1; }
+
+        /* end operation */
+        .end-op-btn { background: white; color: var(--critical); border: 2px solid var(--critical); padding: 13px; border-radius: 14px; width: 100%; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 10px; font-family: 'IBM Plex Sans Arabic', sans-serif; transition: background 0.2s; }
+        .end-op-btn:hover { background: #fff0f0; }
+
+        /* auto-save toast */
+        #autoSaveToast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1a1a1a; color: white; padding: 9px 20px; border-radius: 30px; font-size: 12px; font-weight: 600; z-index: 400; opacity: 0; transition: opacity 0.3s, transform 0.3s; pointer-events: none; white-space: nowrap; }
+        #autoSaveToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         /* ===== BOTTOM NAV ===== */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: none; padding: 10px 0; border-top: 1px solid #eee; box-shadow: 0 -5px 15px rgba(0,0,0,0.05); z-index: 100; }
@@ -183,7 +201,7 @@
         /* ===== SETTINGS ===== */
         .settings-item { background: white; padding: 18px 20px; border-radius: 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .settings-item-label { font-weight: 700; font-size: 14px; }
-        .settings-item-sub { color: var(--gray); font-size: 12px; margin-top: 2px; }
+        .settings-item-sub   { color: var(--gray); font-size: 12px; margin-top: 2px; }
         .logout-btn { background: #fff1f1; color: var(--critical); border: 1px solid #ffcccc; padding: 15px; border-radius: 12px; width: 100%; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 20px; font-family: 'IBM Plex Sans Arabic', sans-serif; }
 
         /* MODAL */
@@ -196,17 +214,19 @@
         .modal-input { width: 100%; padding: 14px 16px; border: 2px solid var(--border-light); border-radius: 12px; font-size: 14px; background: var(--bg); text-align: right; font-family: 'IBM Plex Sans Arabic', sans-serif; margin-bottom: 12px; }
         .modal-input:focus { outline: none; border-color: var(--primary); }
         .modal-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'IBM Plex Sans Arabic', sans-serif; margin-top: 8px; }
-        .modal-btn.primary { background: linear-gradient(135deg, #0052CC, #003D99); color: white; box-shadow: 0 6px 18px rgba(0,82,204,0.3); }
+        .modal-btn.primary   { background: linear-gradient(135deg, #0052CC, #003D99); color: white; box-shadow: 0 6px 18px rgba(0,82,204,0.3); }
         .modal-btn.secondary { background: #f5f7fa; color: var(--gray); border: 1px solid #ddd; }
 
         .empty-state { text-align: center; padding: 50px 20px; color: var(--gray); }
         .empty-state .emoji { font-size: 48px; display: block; margin-bottom: 12px; }
         .empty-state p { font-size: 14px; line-height: 1.7; }
 
-        .section-label { font-size: 12px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; margin-top: 16px; }
+        .section-label { font-size: 12px; font-weight: 700; color: var(--gray); margin-bottom: 8px; margin-top: 16px; }
     </style>
 </head>
 <body>
+
+<div id="autoSaveToast">💾 تم الحفظ تلقائياً</div>
 
 <!-- ===== LOGIN ===== -->
 <div id="loginScreen">
@@ -234,30 +254,27 @@
         <h1>قسم المشتريات</h1>
         <p>شاحنات — نواقص قطع الغيار</p>
     </div>
+    <!-- 3 stat cards: نقص + كمية صفر + قريب من الحد -->
     <div class="stats-grid">
-        <div class="stat-card total" onclick="navToGroups('all')">
-            <span class="stat-icon">📦</span>
-            <span class="stat-num" id="stat-all">0</span>
-            <span class="stat-label">المجموعات</span>
-        </div>
         <div class="stat-card red" onclick="navToGroups('critical')">
             <span class="stat-icon">🚨</span>
             <span class="stat-num" style="color:var(--critical)" id="stat-critical">0</span>
-            <span class="stat-label">نقص حاد</span>
+            <span class="stat-label">نقص</span>
+        </div>
+        <div class="stat-card black" onclick="navToGroups('zero')">
+            <span class="stat-icon">⛔</span>
+            <span class="stat-num" id="stat-zero">0</span>
+            <span class="stat-label">الكمية صفر</span>
         </div>
         <div class="stat-card yellow" onclick="navToGroups('warning')">
             <span class="stat-icon">⚠️</span>
             <span class="stat-num" style="color:var(--warning)" id="stat-warning">0</span>
             <span class="stat-label">قريب من الحد</span>
         </div>
-        <div class="stat-card green" onclick="navToGroups('success')">
-            <span class="stat-icon">✅</span>
-            <span class="stat-num" style="color:var(--success)" id="stat-success">0</span>
-            <span class="stat-label">الوضع آمن</span>
-        </div>
     </div>
     <div class="ops-section-title" style="margin-top:8px">
         <span>🔄 عمليات الشراء النشطة</span>
+        <button class="new-op-btn" onclick="openNewOpModal()">عملية جديدة</button>
     </div>
     <div id="homeRecentOps"></div>
 </div>
@@ -267,18 +284,16 @@
     <h2 style="font-family:'Tajawal'; font-size:19px; font-weight:800; margin-bottom:14px">المجموعات الناقصة</h2>
     <div class="filter-tabs" id="groupTabs">
         <div class="tab active" onclick="filterGroups('all', this)">الكل (<span id="gcount-all">0</span>)</div>
-        <div class="tab" onclick="filterGroups('critical', this)">نقص حاد (<span id="gcount-critical">0</span>)</div>
-        <div class="tab" onclick="filterGroups('warning', this)">تنبيه (<span id="gcount-warning">0</span>)</div>
-        <div class="tab" onclick="filterGroups('success', this)">الآمن (<span id="gcount-success">0</span>)</div>
+        <div class="tab" onclick="filterGroups('critical', this)">نقص (<span id="gcount-critical">0</span>)</div>
+        <div class="tab" onclick="filterGroups('zero', this)">الكمية صفر (<span id="gcount-zero">0</span>)</div>
+        <div class="tab" onclick="filterGroups('warning', this)">قريب من الحد (<span id="gcount-warning">0</span>)</div>
     </div>
     <div id="groupsList"></div>
 </div>
 
 <!-- ===== GROUP DETAIL PAGE ===== -->
 <div id="groupDetailPage" class="container">
-    <button class="back-btn" onclick="goBack('groupDetailPage', 'groupsPage')">
-        ← رجوع للمجموعات
-    </button>
+    <button class="back-btn" onclick="goBack('groupDetailPage', 'groupsPage')">← رجوع للمجموعات</button>
     <div id="groupDetailContent"></div>
 </div>
 
@@ -286,20 +301,18 @@
 <div id="opsPage" class="container">
     <div class="header-box" style="padding:20px 25px">
         <h1>عمليات الشراء</h1>
-        <p>  سجل المشتريات الآن — وأصدر الفاتورة لاحقًا من نظام ERPNext  </p>
+        <p>سجل المشتريات الآن — وأصدر الفاتورة لاحقًا من نظام ERPNext</p>
     </div>
     <div class="ops-section-title">
         <span>العمليات</span>
-        <button class="new-op-btn" onclick="openNewOpModal()">+ عملية جديدة</button>
+        <button class="new-op-btn" onclick="openNewOpModal()">عملية جديدة</button>
     </div>
     <div id="opsList"></div>
 </div>
 
 <!-- ===== OPERATION DETAIL PAGE ===== -->
 <div id="opDetailPage" class="container">
-    <button class="back-btn" onclick="goBack('opDetailPage', 'opsPage')">
-        ← رجوع للعمليات
-    </button>
+    <button class="back-btn" onclick="goBack('opDetailPage', 'opsPage')">← رجوع للعمليات</button>
     <div id="opDetailContent"></div>
 </div>
 
@@ -307,24 +320,15 @@
 <div id="settingsPage" class="container">
     <h2 style="font-family:'Tajawal'; font-size:19px; font-weight:800; margin-bottom:18px">الإعدادات</h2>
     <div class="settings-item">
-        <div>
-            <div class="settings-item-label">القسم</div>
-            <div class="settings-item-sub">مشتريات الشاحنات</div>
-        </div>
+        <div><div class="settings-item-label">القسم</div><div class="settings-item-sub">مشتريات الشاحنات</div></div>
         <span>🚚</span>
     </div>
     <div class="settings-item">
-        <div>
-            <div class="settings-item-label">بيانات مخزنة محلياً</div>
-            <div class="settings-item-sub" id="localDataInfo">لا توجد عمليات</div>
-        </div>
+        <div><div class="settings-item-label">بيانات مخزنة محلياً</div><div class="settings-item-sub" id="localDataInfo">لا توجد عمليات</div></div>
         <span>💾</span>
     </div>
     <div class="settings-item">
-        <div>
-            <div class="settings-item-label">النظام</div>
-            <div class="settings-item-sub">ERPNext — وضع القراءة فقط</div>
-        </div>
+        <div><div class="settings-item-label">النظام</div><div class="settings-item-sub">ERPNext — وضع القراءة فقط</div></div>
         <span>🔌</span>
     </div>
     <button class="logout-btn" onclick="location.reload()">تسجيل الخروج</button>
@@ -333,148 +337,117 @@
 <!-- ===== BOTTOM NAV ===== -->
 <nav class="bottom-nav" id="mainNav">
     <div class="bottom-nav-inner">
-        <button class="nav-item active" id="navHome" onclick="nav('homePage', 'navHome')"><span class="nav-icon">🏠</span>الرئيسية</button>
-        <button class="nav-item" id="navGroups" onclick="nav('groupsPage', 'navGroups')"><span class="nav-icon">📦</span>المجموعات</button>
-        <button class="nav-item" id="navOps" onclick="nav('opsPage', 'navOps')"><span class="nav-icon">🛒</span>العمليات</button>
-        <button class="nav-item" id="navSettings" onclick="nav('settingsPage', 'navSettings')"><span class="nav-icon">⚙️</span>الإعدادات</button>
+        <button class="nav-item active"  id="navHome"     onclick="nav('homePage','navHome')">    <span class="nav-icon">🏠</span>الرئيسية</button>
+        <button class="nav-item"         id="navGroups"   onclick="nav('groupsPage','navGroups')"><span class="nav-icon">📦</span>المجموعات</button>
+        <button class="nav-item"         id="navOps"      onclick="nav('opsPage','navOps')">      <span class="nav-icon">🛒</span>العمليات</button>
+        <button class="nav-item"         id="navSettings" onclick="nav('settingsPage','navSettings')"><span class="nav-icon">⚙️</span>الإعدادات</button>
     </div>
 </nav>
 
-<!-- ===== NEW OPERATION MODAL ===== -->
-<div class="modal-overlay" id="newOpModal" onclick="closeModalIfOverlay(event, 'newOpModal')">
+<!-- ===== NEW OPERATION MODAL — no name, note only ===== -->
+<div class="modal-overlay" id="newOpModal" onclick="closeModalIfOverlay(event,'newOpModal')">
     <div class="modal-sheet">
         <div class="modal-handle"></div>
-        <div class="modal-title">إنشاء عملية شراء جديدة</div>
-        <input type="text" class="modal-input" id="opNameInput" placeholder="اسم العملية (مثال: جولة المحل الكبير)" maxlength="50">
-        <input type="text" class="modal-input" id="opNoteInput" placeholder="ملاحظة (اختياري)" maxlength="100">
-        <div class="section-label">اختر المجموعات الناقصة</div>
+        <div class="modal-title">عملية شراء جديدة</div>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:10px">الاسم يتحدد تلقائياً بالتاريخ والوقت</div>
+        <input type="text" class="modal-input" id="opNoteInput" placeholder="ملاحظة (اختياري — تُضاف للاسم)">
+        <div class="section-label">اختر المجموعات الناقصة (نقص فقط)</div>
         <div id="opGroupSelector"></div>
-        <button class="modal-btn primary" onclick="createNewOp()">إنشاء العملية</button>
-        <button class="modal-btn secondary" onclick="closeModal('newOpModal')">إلغاء</button>
+        <button class="modal-btn primary"    onclick="createNewOp()">إنشاء العملية</button>
+        <button class="modal-btn secondary"  onclick="closeModal('newOpModal')">إلغاء</button>
     </div>
 </div>
 
 <script>
 // =========================================================
-// DATA — مجموعات قطع الغيار مع مستويات الجودة
+// DATA
 // =========================================================
 const GROUPS = [
     {
-        id: 'G001',
-        name: 'دينامو اكتروس 80 امبير',
-        mercedesRef: 'A 007 154 92 02',
-        totalStock: 3,
-        minStock: 10,
-        needed: 15,
-        status: 'critical',
-        image: '⚡',
+        id: 'G001', name: 'دينامو اكتروس 80 امبير', mercedesRef: 'A 007 154 92 02',
+        dept: 'كهرباء', totalStock: 3, minStock: 10, needed: 15, status: 'critical', image: '⚡',
         items: [
-            { code: '2488', brand: 'BOSCH', brandRef: '0 124 555 168', level: 3, current: 2, min: 5, avgPrice: 850 },
-            { code: '2489', brand: 'HELLA', brandRef: 'CA 1330', level: 2, current: 1, min: 3, avgPrice: 920 },
-            { code: '2490', brand: 'SINO', brandRef: 'SN-D80', level: 4, current: 0, min: 2, avgPrice: 320 },
+            { code: '2488', brand: 'BOSCH',    brandRef: '0 124 555 168', level: 3, current: 2, min: 5, needed: 3, lastSupplier: 'BOTCH', lastPrice: 850 },
+            { code: '2489', brand: 'HELLA',    brandRef: 'CA 1330',        level: 2, current: 1, min: 3, needed: 2, lastSupplier: ' TRUCKTEC',  lastPrice: 920 },
+            { code: '2490', brand: 'SINO',     brandRef: 'SN-D80',         level: 4, current: 0, min: 2, needed: 2, lastSupplier: '—',            lastPrice: 320 },
         ]
     },
     {
-        id: 'G002',
-        name: 'كتاوت دينامو اكتروس',
-        mercedesRef: 'F 00M A45 253',
-        totalStock: 11,
-        minStock: 10,
-        needed: 8,
-        status: 'warning',
-        image: '🔧',
+        id: 'G002', name: 'كتاوت دينامو اكتروس', mercedesRef: 'F 00M A45 253',
+        dept: 'كهرباء', totalStock: 11, minStock: 10, needed: 8, status: 'warning', image: '🔧',
         items: [
-            { code: '2563', brand: 'BOSCH', brandRef: 'F 00M A45 253', level: 3, current: 6, min: 5, avgPrice: 180 },
-            { code: '2564', brand: 'TRUCKTEC', brandRef: '01.17.072', level: 2, current: 5, min: 5, avgPrice: 210 },
+            { code: '2563', brand: 'BOSCH',    brandRef: 'F 00M A45 253', level: 3, current: 6, min: 5, needed: 4, lastSupplier: 'BOTCH', lastPrice: 180 },
+            { code: '2564', brand: 'TRUCKTEC', brandRef: '01.17.072',     level: 2, current: 5, min: 5, needed: 4, lastSupplier: 'TRUCKTEC',        lastPrice: 210 },
         ]
     },
     {
-        id: 'G003',
-        name: 'بخاخ ديزل اكتروس كامل',
-        mercedesRef: '0 432 191 242',
-        totalStock: 6,
-        minStock: 10,
-        needed: 20,
-        status: 'critical',
-        image: '⛽',
+        id: 'G003', name: 'بخاخ ديزل اكتروس كامل', mercedesRef: '0 432 191 242',
+        dept: 'وقود', totalStock: 6, minStock: 10, needed: 20, status: 'critical', image: '⛽',
         items: [
-            { code: '17976', brand: 'BOSCH', brandRef: '0 432 191 242', level: 3, current: 3, min: 4, avgPrice: 1200 },
-            { code: '29708', brand: 'BOSCH', brandRef: '0 432 191 268', level: 3, current: 2, min: 3, avgPrice: 1150 },
-            { code: '24966', brand: 'BRASIL', brandRef: 'P596', level: 4, current: 1, min: 3, avgPrice: 480 },
+            { code: '17976', brand: 'BOSCH',  brandRef: '0 432 191 242', level: 3, current: 3, min: 4, needed: 1, lastSupplier: 'BOTCH', lastPrice: 1200 },
+            { code: '29708', brand: 'BOSCH',  brandRef: '0 432 191 268', level: 3, current: 2, min: 3, needed: 1, lastSupplier: ' TRUCKTECK', lastPrice: 1150 },
+            { code: '24966', brand: 'BRASIL', brandRef: 'P596',          level: 4, current: 1, min: 3, needed: 2, lastSupplier: ' BOTCH',       lastPrice: 480  },
         ]
     },
     {
-        id: 'G004',
-        name: 'طرمبة دركسيون ألمنيوم',
-        mercedesRef: 'A 934 460 10 80',
-        totalStock: 3,
-        minStock: 8,
-        needed: 12,
-        status: 'critical',
-        image: '🔩',
+        id: 'G004', name: 'طرمبة دركسيون ألمنيوم', mercedesRef: 'A 934 460 10 80',
+        dept: 'تعليق', totalStock: 3, minStock: 8, needed: 12, status: 'critical', image: '🔩',
         items: [
-            { code: '12505', brand: 'BOSCH', brandRef: 'KS00 000 431', level: 3, current: 2, min: 4, avgPrice: 2100 },
-            { code: '12506', brand: 'TRUCKTEC', brandRef: '85.37.010', level: 2, current: 1, min: 4, avgPrice: 2350 },
+            { code: '12505', brand: 'BOSCH',    brandRef: 'KS00 000 431', level: 3, current: 2, min: 4, needed: 2, lastSupplier: 'BOTCH', lastPrice: 2100 },
+            { code: '12506', brand: 'TRUCKTEC', brandRef: '85.37.010',    level: 2, current: 1, min: 4, needed: 3, lastSupplier: 'TRUCKTECK',       lastPrice: 2350 },
         ]
     },
     {
-        id: 'G005',
-        name: 'سير مروحة عايدي مشرش',
-        mercedesRef: '1 987 947 753',
-        totalStock: 18,
-        minStock: 15,
-        needed: 5,
-        status: 'warning',
-        image: '🌀',
+        id: 'G005', name: 'سير مروحة عايدي مشرش', mercedesRef: '1 987 947 753',
+        dept: 'تبريد', totalStock: 18, minStock: 15, needed: 5, status: 'warning', image: '🌀',
         items: [
-            { code: '4231', brand: 'BOSCH', brandRef: '1 987 947 753', level: 3, current: 8, min: 6, avgPrice: 95 },
-            { code: '17111', brand: 'GATES', brandRef: '9PK2871', level: 2, current: 5, min: 5, avgPrice: 110 },
-            { code: '17113', brand: 'SINO', brandRef: 'BM-9PK', level: 4, current: 5, min: 4, avgPrice: 42 },
+            { code: '4231',  brand: 'BOSCH', brandRef: '1 987 947 753', level: 3, current: 8, min: 6, needed: 3, lastSupplier: 'TRUCKTCK', lastPrice: 95  },
+            { code: '17111', brand: 'GATES', brandRef: '9PK2871',       level: 2, current: 5, min: 5, needed: 3, lastSupplier: 'TRUCKTCK',  lastPrice: 110 },
+            { code: '17113', brand: 'SINO',  brandRef: 'BM-9PK',        level: 4, current: 5, min: 4, needed: 2, lastSupplier: 'BOTCH',       lastPrice: 42  },
         ]
     },
     {
-        id: 'G006',
-        name: 'فلتر عطاس اكتروس MP3',
-        mercedesRef: 'A 000 835 76 47',
-        totalStock: 25,
-        minStock: 15,
-        needed: 0,
-        status: 'success',
-        image: '🔵',
+        id: 'G006', name: 'فلتر عطاس اكتروس MP3', mercedesRef: 'A 000 835 76 47',
+        dept: 'فلاتر', totalStock: 25, minStock: 15, needed: 0, status: 'success', image: '🔵',
         items: [
-            { code: '16587', brand: 'KNORR', brandRef: 'K102196', level: 2, current: 15, min: 8, avgPrice: 65 },
-            { code: '16588', brand: 'WABCO', brandRef: '432 901 228 2', level: 2, current: 10, min: 7, avgPrice: 72 },
+            { code: '16587', brand: 'KNORR', brandRef: 'K102196',       level: 2, current: 15, min: 8, needed: 0, lastSupplier: 'BOTCH', lastPrice: 65 },
+            { code: '16588', brand: 'WABCO', brandRef: '432 901 228 2', level: 2, current: 10, min: 7, needed: 0, lastSupplier: ' TRUCKTECK', lastPrice: 72 },
         ]
     },
     {
-        id: 'G007',
-        name: 'طرمبة تحضير عايدي كامل',
-        mercedesRef: '001 091 2501',
-        totalStock: 4,
-        minStock: 8,
-        needed: 15,
-        status: 'critical',
-        image: '💧',
+        id: 'G007', name: 'طرمبة تحضير عايدي كامل', mercedesRef: '001 091 2501',
+        dept: 'وقود', totalStock: 4, minStock: 8, needed: 15, status: 'critical', image: '💧',
         items: [
-            { code: '5622', brand: 'BOSCH', brandRef: '001 091 2501', level: 3, current: 2, min: 4, avgPrice: 650 },
-            { code: '5623', brand: 'TRUCKTEC', brandRef: '01.13.108', level: 2, current: 2, min: 4, avgPrice: 720 },
+            { code: '5622', brand: 'BOSCH',    brandRef: '001 091 2501', level: 3, current: 2, min: 4, needed: 2, lastSupplier: ' BOTCH', lastPrice: 650 },
+            { code: '5623', brand: 'TRUCKTEC', brandRef: '01.13.108',   level: 2, current: 2, min: 4, needed: 2, lastSupplier: 'TRUCKTECK',         lastPrice: 720 },
         ]
     },
 ];
 
+// Level labels — رقم بس بدون وصف
 const LEVEL_INFO = {
-    1: { name: 'مستوى أول — ممتاز', color: '#7B1FA2', bg: '#F3E5F5', cls: 'lvl-1' },
-    2: { name: 'مستوى ثاني — جيد جداً', color: '#0052CC', bg: '#E8F0FE', cls: 'lvl-2' },
-    3: { name: 'مستوى ثالث — جيد', color: '#00897B', bg: '#E0F2F1', cls: 'lvl-3' },
-    4: { name: 'مستوى رابع — اقتصادي', color: '#F57C00', bg: '#FFF3E0', cls: 'lvl-4' },
+    1: { name: 'المستوى 1', color: '#7B1FA2', bg: '#F3E5F5' },
+    2: { name: 'المستوى 2', color: '#0052CC', bg: '#E8F0FE' },
+    3: { name: 'المستوى 3', color: '#00897B', bg: '#E0F2F1' },
+    4: { name: 'المستوى 4', color: '#F57C00', bg: '#FFF3E0' },
 };
 
-// Local Storage for operations
+// helpers
+function isZeroGroup(g)     { return g.items.some(it => it.current === 0); }
+function isCriticalGroup(g) { return g.status === 'critical'; }
+function getDepts()         { return ['كل الأقسام', ...new Set(GROUPS.map(g => g.dept))]; }
+
 let operations = JSON.parse(localStorage.getItem('purchaseOps') || '[]');
 
-function saveOps() {
-    localStorage.setItem('purchaseOps', JSON.stringify(operations));
-    updateSettingsInfo();
+// ─── auto-save ───
+let _saveTimer = null;
+function saveOps() { localStorage.setItem('purchaseOps', JSON.stringify(operations)); updateSettingsInfo(); }
+function autoSave() {
+    saveOps();
+    const t = document.getElementById('autoSaveToast');
+    t.classList.add('show');
+    clearTimeout(_saveTimer);
+    _saveTimer = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
 // =========================================================
@@ -486,7 +459,7 @@ function doLogin(e) {
     document.getElementById('mainNav').style.display = 'block';
     document.getElementById('homePage').style.display = 'block';
     updateStats();
-    renderGroups(getSortedGroups());
+    renderGroups(getSortedGroups('all'));
     renderHomeOps();
     updateSettingsInfo();
 }
@@ -494,54 +467,61 @@ function doLogin(e) {
 // =========================================================
 // NAVIGATION
 // =========================================================
-let pageHistory = [];
-
 function nav(pageId, btnId) {
     document.querySelectorAll('.container').forEach(p => p.style.display = 'none');
     document.getElementById(pageId).style.display = 'block';
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
     document.getElementById(btnId).classList.add('active');
-    if (pageId === 'opsPage') renderOpsList();
-    if (pageId === 'homePage') { updateStats(); renderHomeOps(); }
+    if (pageId === 'opsPage')    renderOpsList();
+    if (pageId === 'homePage')   { updateStats(); renderHomeOps(); }
+    if (pageId === 'groupsPage') renderGroups(getSortedGroups('all'));
     window.scrollTo(0, 0);
 }
 
 function navToGroups(filter) {
     nav('groupsPage', 'navGroups');
     const tabs = document.querySelectorAll('#groupTabs .tab');
-    const idx = {all:0, critical:1, warning:2, success:3}[filter];
+    const idx  = { all:0, critical:1, zero:2, warning:3 }[filter] ?? 0;
     filterGroups(filter, tabs[idx]);
 }
 
-function goBack(currentPage, targetPage) {
-    document.getElementById(currentPage).style.display = 'none';
-    document.getElementById(targetPage).style.display = 'block';
+function goBack(from, to) {
+    document.getElementById(from).style.display = 'none';
+    document.getElementById(to).style.display = 'block';
     window.scrollTo(0, 0);
 }
 
 // =========================================================
-// STATS
+// STATS — نقص + كمية صفر فقط
 // =========================================================
 function updateStats() {
-    const cnt = {
-        all: GROUPS.length,
-        critical: GROUPS.filter(g => g.status === 'critical').length,
-        warning: GROUPS.filter(g => g.status === 'warning').length,
-        success: GROUPS.filter(g => g.status === 'success').length,
-    };
-    ['all','critical','warning','success'].forEach(k => {
-        document.getElementById('stat-'+k).innerText = cnt[k];
-        const el = document.getElementById('gcount-'+k);
-        if (el) el.innerText = cnt[k];
-    });
+    const critCount  = GROUPS.filter(g => g.status === 'critical').length;
+    const zeroCount  = GROUPS.filter(g => isZeroGroup(g)).length;
+    const warnCount  = GROUPS.filter(g => g.status === 'warning').length;
+    const notOkCount = GROUPS.filter(g => g.status !== 'success').length;
+
+    document.getElementById('stat-critical').innerText = critCount;
+    document.getElementById('stat-zero').innerText     = zeroCount;
+    document.getElementById('stat-warning').innerText  = warnCount;
+
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+    set('gcount-all',      notOkCount);
+    set('gcount-critical', critCount);
+    set('gcount-zero',     zeroCount);
+    set('gcount-warning',  warnCount);
 }
 
 // =========================================================
 // GROUPS
 // =========================================================
-function getSortedGroups() {
+function getSortedGroups(filter) {
     const order = { critical: 0, warning: 1, success: 2 };
-    return [...GROUPS].sort((a, b) => order[a.status] - order[b.status]);
+    let list = [...GROUPS].sort((a, b) => order[a.status] - order[b.status]);
+    if (filter === 'critical') return list.filter(g => g.status === 'critical');
+    if (filter === 'warning')  return list.filter(g => g.status === 'warning');
+    if (filter === 'zero')     return list.filter(g => isZeroGroup(g));
+    // 'all' → exclude success
+    return list.filter(g => g.status !== 'success');
 }
 
 function renderGroups(data) {
@@ -553,19 +533,27 @@ function renderGroups(data) {
     list.innerHTML = data.map(g => {
         const lvlCounts = {};
         g.items.forEach(it => { lvlCounts[it.level] = (lvlCounts[it.level] || 0) + 1; });
-        const lvlChips = Object.entries(lvlCounts).map(([l, c]) => 
-            `<span style="background:${LEVEL_INFO[l].bg};color:${LEVEL_INFO[l].color};padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;">م${l} ×${c}</span>`
+        const lvlChips = Object.entries(lvlCounts).map(([l, c]) =>
+            `<span style="background:${LEVEL_INFO[l].bg};color:${LEVEL_INFO[l].color};padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;">${LEVEL_INFO[l].name} ×${c}</span>`
         ).join('');
-        const statusLabels = { critical: 'نقص حاد', warning: 'قريب من الحد', success: 'متوفر آمن' };
+
+        const hasZero  = isZeroGroup(g);
+        const cardCls  = hasZero ? 'zero'     : g.status;
+        const badgeCls = hasZero ? 'zero'     : g.status;
+        const badgeTxt = hasZero ? '⛔ كمية صفر' : (g.status === 'critical' ? '🚨 نقص' : '⚠️ قريب من الحد');
+
+        // Card header shows: name, group id, dept  (as requested)
         return `
-        <div class="group-card ${g.status}" onclick="openGroupDetail('${g.id}')">
+        <div class="group-card ${cardCls}" onclick="openGroupDetail('${g.id}')">
             <div class="group-card-body">
                 <div class="group-card-header">
                     <div>
-                        <div style="font-size:11px;color:var(--primary);font-weight:700;margin-bottom:4px">رقم: ${g.id} ${g.image}</div>
+                        <div style="font-size:11px;color:var(--primary);font-weight:700;margin-bottom:4px">
+                            ${g.image} ${g.id} · ${g.dept}
+                        </div>
                         <div class="group-name">${g.name}</div>
                     </div>
-                    <div class="group-badge ${g.status}">${statusLabels[g.status]}</div>
+                    <div class="group-badge ${badgeCls}">${badgeTxt}</div>
                 </div>
                 <div class="group-meta">
                     <span class="meta-chip">رقم مرسيدس: <strong>${g.mercedesRef}</strong></span>
@@ -586,52 +574,37 @@ function renderGroups(data) {
 function filterGroups(type, btn) {
     document.querySelectorAll('#groupTabs .tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
-    const sorted = getSortedGroups();
-    renderGroups(type === 'all' ? sorted : sorted.filter(g => g.status === type));
+    renderGroups(getSortedGroups(type));
 }
 
 // =========================================================
-// GROUP DETAIL
+// GROUP DETAIL — item card shows only specified fields
 // =========================================================
 function openGroupDetail(groupId) {
     const g = GROUPS.find(x => x.id === groupId);
     if (!g) return;
 
-    // Group items by level
     const levels = {};
     g.items.forEach(it => {
         if (!levels[it.level]) levels[it.level] = [];
         levels[it.level].push(it);
     });
 
-    const statusLabels = { critical: '🚨 نقص حاد', warning: '⚠️ قريب من الحد', success: '✅ متوفر آمن' };
+    const statusLabels = { critical: '🚨 نقص', warning: '⚠️ قريب من الحد', success: '✅ متوفر آمن' };
 
     let html = `
     <div class="group-info-card">
-        <div style="font-size:12px;opacity:0.8;margin-bottom:4px">رقم المجموعة: ${g.id} ${g.image}</div>
+        <div style="font-size:12px;opacity:0.8;margin-bottom:4px">${g.image} ${g.id} · ${g.dept}</div>
         <h2>${g.name}</h2>
         <div style="font-size:13px;opacity:0.85;margin-top:4px">${statusLabels[g.status]}</div>
         <div class="group-info-grid">
-            <div class="info-item">
-                <div class="lbl">رقم مرسيدس</div>
-                <div class="val">${g.mercedesRef}</div>
-            </div>
-            <div class="info-item">
-                <div class="lbl">المخزون الحالي</div>
-                <div class="val">${g.totalStock} / ${g.minStock} (حد أدنى)</div>
-            </div>
-            <div class="info-item">
-                <div class="lbl">الكمية المطلوبة</div>
-                <div class="val">${g.needed} وحدة</div>
-            </div>
-            <div class="info-item">
-                <div class="lbl">عدد الأصناف</div>
-                <div class="val">${g.items.length} صنف</div>
-            </div>
+            <div class="info-item"><div class="lbl">رقم مرسيدس</div><div class="val">${g.mercedesRef}</div></div>
+            <div class="info-item"><div class="lbl">المخزون / الحد</div><div class="val">${g.totalStock} / ${g.minStock}</div></div>
+            <div class="info-item"><div class="lbl">الكمية المطلوبة</div><div class="val">${g.needed} وحدة</div></div>
+            <div class="info-item"><div class="lbl">عدد الأصناف</div><div class="val">${g.items.length} صنف</div></div>
         </div>
     </div>`;
 
-    // Items by level
     Object.keys(levels).sort().forEach(lvl => {
         const info = LEVEL_INFO[lvl];
         html += `
@@ -648,47 +621,42 @@ function openGroupDetail(groupId) {
                 </div>
                 <div class="item-ref-num">REF: ${item.brandRef}</div>
                 <div class="item-stock-row">
-                    <div class="stock-chip"><span>المخزون</span><strong>${item.current}</strong></div>
-                    <div class="stock-chip"><span>الحد الأدنى</span><strong style="color:var(--critical)">${item.min}</strong></div>
-                    <div class="stock-chip"><span>متوسط السعر</span><strong style="color:var(--primary)">${item.avgPrice} ج</strong></div>
+                    <div class="stock-chip"><span>الكمية المطلوبة</span><strong style="color:var(--primary)">${item.needed}</strong></div>
+                    <div class="stock-chip"><span>آخر مورد</span><strong style="font-size:11px">${item.lastSupplier}</strong></div>
+                    <div class="stock-chip"><span>سعر الشراء</span><strong style="color:var(--primary)">${item.lastPrice} ج</strong></div>
                 </div>
             </div>`).join('')}
         </div>`;
     });
 
     document.getElementById('groupDetailContent').innerHTML = html;
-    
-    // Hide all pages and show detail
     document.querySelectorAll('.container').forEach(p => p.style.display = 'none');
     document.getElementById('groupDetailPage').style.display = 'block';
     window.scrollTo(0, 0);
 }
 
 // =========================================================
-// OPERATIONS
+// OPERATIONS LIST
 // =========================================================
 function renderOpsList() {
     const list = document.getElementById('opsList');
     if (!operations.length) {
-        list.innerHTML = '<div class="empty-state"><span class="emoji">🛒</span><p>لا توجد عمليات شراء بعد<br>اضغط "+ عملية جديدة" لتبدأ</p></div>';
+        list.innerHTML = '<div class="empty-state"><span class="emoji">🛒</span><p>لا توجد عمليات شراء بعد<br>اضغط "عملية جديدة" لتبدأ</p></div>';
         return;
     }
     const sorted = [...operations].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     list.innerHTML = sorted.map(op => {
         const total = op.groups ? op.groups.length : 0;
-        const done = op.groups ? op.groups.filter(g => g.status === 'done').length : 0;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-        const statusCls = op.closed ? 'done-op' : (done > 0 ? 'active-op' : '');
-        const statusPill = op.closed ? 'done' : (done > 0 ? 'active' : 'pending');
-        const statusTxt = op.closed ? 'مكتملة' : (done > 0 ? 'جارية' : 'جديدة');
+        const done  = op.groups ? op.groups.filter(g => g.status === 'done').length : 0;
+        const pct   = total ? Math.round((done / total) * 100) : 0;
+        const statusCls  = op.closed ? 'done-op'  : (done > 0 ? 'active-op' : '');
+        const pillCls    = op.closed ? 'done'      : (done > 0 ? 'active'    : 'pending');
+        const pillTxt    = op.closed ? 'منتهية'    : (done > 0 ? 'جارية'    : 'جديدة');
         return `
         <div class="op-card ${statusCls}" onclick="openOpDetail('${op.id}')">
             <div class="op-card-head">
-                <div>
-                    <div class="op-card-title">${op.name}</div>
-                    ${op.note ? `<div style="font-size:12px;color:var(--gray);margin-top:3px">${op.note}</div>` : ''}
-                </div>
-                <span class="op-status-pill ${statusPill}">${statusTxt}</span>
+                <div class="op-card-title">${op.name}</div>
+                <span class="op-status-pill ${pillCls}">${pillTxt}</span>
             </div>
             <div class="op-meta">
                 <span>📅 ${formatDate(op.createdAt)}</span>
@@ -712,8 +680,8 @@ function renderHomeOps() {
     }
     el.innerHTML = active.slice(0, 2).map(op => {
         const total = op.groups ? op.groups.length : 0;
-        const done = op.groups ? op.groups.filter(g => g.status === 'done').length : 0;
-        const pct = total ? Math.round((done / total) * 100) : 0;
+        const done  = op.groups ? op.groups.filter(g => g.status === 'done').length : 0;
+        const pct   = total ? Math.round((done / total) * 100) : 0;
         return `
         <div class="op-card active-op" onclick="openOpDetailFromHome('${op.id}')">
             <div class="op-card-head">
@@ -734,68 +702,51 @@ function openOpDetailFromHome(opId) {
     setTimeout(() => openOpDetail(opId), 50);
 }
 
+// =========================================================
+// OPERATION DETAIL — with filters
+// =========================================================
+let _opFilter = { dept: 'كل الأقسام', stock: 'all' };
+
 function openOpDetail(opId) {
     const op = operations.find(o => o.id === opId);
     if (!op) return;
+    _opFilter = { dept: 'كل الأقسام', stock: 'all' };
+
+    const depts    = getDepts();
+    const deptTabs = depts.map(d =>
+        `<div class="op-ftab${d === 'كل الأقسام' ? ' active' : ''}" onclick="opFDept('${op.id}','${d}',this)">${d}</div>`
+    ).join('');
+    const stockTabs = [
+        { key: 'all',      lbl: 'كل الناقص'  },
+        { key: 'zero',     lbl: 'الكمية صفر' },
+        { key: 'critical', lbl: 'ناقص فقط'   },
+    ].map(s =>
+        `<div class="op-ftab${s.key === 'all' ? ' active' : ''}" onclick="opFStock('${op.id}','${s.key}',this)">${s.lbl}</div>`
+    ).join('');
 
     let html = `
     <div class="header-box" style="margin-bottom:16px;padding:20px 22px">
         <div style="font-size:11px;opacity:0.8;margin-bottom:4px">عملية رقم: ${op.id}</div>
         <h2 style="font-family:'Tajawal';font-size:18px;font-weight:800">${op.name}</h2>
-        ${op.note ? `<p style="opacity:0.85;font-size:13px;margin-top:4px">${op.note}</p>` : ''}
         <p style="opacity:0.75;font-size:12px;margin-top:8px">📅 ${formatDate(op.createdAt)}</p>
     </div>
-    <div style="font-family:'Tajawal';font-size:16px;font-weight:700;margin-bottom:12px">المجموعات المطلوبة</div>`;
 
-    op.groups.forEach((og, gi) => {
-        const g = GROUPS.find(x => x.id === og.groupId);
-        if (!g) return;
-        const levels = {};
-        g.items.forEach(it => {
-            if (!levels[it.level]) levels[it.level] = [];
-            levels[it.level].push(it);
-        });
-        const statusCls = { done: 'bought', partial: 'partial', pending: 'pending' }[og.status];
-        const statusTxt = { done: '✅ تم الشراء', partial: '⚠️ جزئي', pending: '⏳ لم يشترى' }[og.status];
+    <div class="op-filter-wrap">
+        <div class="op-filter-label">فلتر بالقسم</div>
+        <div class="op-filter-row" id="deptBar">${deptTabs}</div>
+    </div>
+    <div class="op-filter-wrap">
+        <div class="op-filter-label">فلتر بالكمية</div>
+        <div class="op-filter-row" id="stockBar">${stockTabs}</div>
+    </div>
 
-        html += `<div class="op-group-item" id="opg-${op.id}-${gi}">
-        <div class="op-group-header">
-            <div class="op-group-name">${g.image} ${g.name}</div>
-            <span class="op-group-status ${statusCls}">${statusTxt}</span>
-        </div>`;
-
-        Object.keys(levels).sort().forEach(lvl => {
-            const info = LEVEL_INFO[lvl];
-            html += `<div style="font-size:10px;font-weight:700;color:${info.color};background:${info.bg};padding:4px 10px;border-radius:8px;margin-bottom:6px;display:inline-block">${info.name}</div>`;
-            levels[lvl].forEach(item => {
-                const buyData = og.purchases ? (og.purchases[item.code] || {}) : {};
-                const notFound = buyData.notFound || false;
-                const qty = buyData.qty || 0;
-                html += `
-                <div class="buy-row">
-                    <div class="buy-row-info">
-                        <div class="buy-row-name">${item.brand} — ${item.brandRef}</div>
-                        <div class="buy-row-meta">كود: ${item.code} | ناقص: ${item.min - item.current > 0 ? item.min - item.current : 0} | سعر: ${item.avgPrice} ج</div>
-                    </div>
-                    <input type="number" class="qty-input" min="0" value="${qty}" placeholder="0"
-                        onchange="updatePurchase('${op.id}', ${gi}, '${item.code}', this.value)"
-                        ${notFound ? 'disabled' : ''}>
-                    <button class="not-found-btn ${notFound ? 'active' : ''}" 
-                        onclick="toggleNotFound('${op.id}', ${gi}, '${item.code}', this)">
-                        ${notFound ? '❌ غير متوفر' : 'غير متوفر'}
-                    </button>
-                </div>`;
-            });
-        });
-
-        html += `</div>`;
-    });
+    <div style="font-family:'Tajawal';font-size:16px;font-weight:700;margin-bottom:12px">المجموعات المطلوبة</div>
+    <div id="opGroupsContainer">${buildOpGroups(op)}</div>`;
 
     if (!op.closed) {
-        html += `<button class="save-op-btn" onclick="saveOpProgress('${op.id}')">💾 حفظ التقدم</button>`;
-        html += `<button class="close-op-btn" onclick="closeOperation('${op.id}')">إغلاق العملية</button>`;
+        html += `<button class="end-op-btn" onclick="endOperation('${op.id}')">🔒 إنهاء العملية</button>`;
     } else {
-        html += `<div style="text-align:center;padding:20px;background:#f0f4f8;border-radius:14px;color:var(--gray);font-size:14px">✅ هذه العملية مغلقة</div>`;
+        html += `<div style="text-align:center;padding:20px;background:#f0f4f8;border-radius:14px;color:var(--gray);font-size:14px;margin-top:10px">✅ هذه العملية منتهية — للعرض فقط</div>`;
     }
 
     document.getElementById('opDetailContent').innerHTML = html;
@@ -804,95 +755,216 @@ function openOpDetail(opId) {
     window.scrollTo(0, 0);
 }
 
-function updatePurchase(opId, groupIndex, itemCode, value) {
+function opFDept(opId, dept, btn) {
+    _opFilter.dept = dept;
+    document.querySelectorAll('#deptBar .op-ftab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
     const op = operations.find(o => o.id === opId);
-    if (!op) return;
-    if (!op.groups[groupIndex].purchases) op.groups[groupIndex].purchases = {};
-    op.groups[groupIndex].purchases[itemCode] = op.groups[groupIndex].purchases[itemCode] || {};
-    op.groups[groupIndex].purchases[itemCode].qty = parseInt(value) || 0;
-    recalcGroupStatus(op, groupIndex);
-    saveOps();
+    if (op) document.getElementById('opGroupsContainer').innerHTML = buildOpGroups(op);
+}
+function opFStock(opId, stock, btn) {
+    _opFilter.stock = stock;
+    document.querySelectorAll('#stockBar .op-ftab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const op = operations.find(o => o.id === opId);
+    if (op) document.getElementById('opGroupsContainer').innerHTML = buildOpGroups(op);
 }
 
-function toggleNotFound(opId, groupIndex, itemCode, btn) {
-    const op = operations.find(o => o.id === opId);
-    if (!op) return;
-    if (!op.groups[groupIndex].purchases) op.groups[groupIndex].purchases = {};
-    const current = op.groups[groupIndex].purchases[itemCode] || {};
-    current.notFound = !current.notFound;
-    if (current.notFound) current.qty = 0;
-    op.groups[groupIndex].purchases[itemCode] = current;
-    btn.classList.toggle('active');
-    btn.textContent = current.notFound ? '❌ غير متوفر' : 'غير متوفر';
-    const input = btn.previousElementSibling;
-    input.disabled = current.notFound;
-    if (current.notFound) input.value = 0;
-    recalcGroupStatus(op, groupIndex);
-    saveOps();
+function buildOpGroups(op) {
+    // Only critical groups go into operations
+    let groups = op.groups.filter(og => {
+        const g = GROUPS.find(x => x.id === og.groupId);
+        if (!g) return false;
+        // dept filter
+        if (_opFilter.dept !== 'كل الأقسام' && g.dept !== _opFilter.dept) return false;
+        // stock filter
+        if (_opFilter.stock === 'zero')     return g.items.some(it => it.current === 0);
+        if (_opFilter.stock === 'critical') return g.status === 'critical';
+        return true; // 'all'
+    });
+
+    if (!groups.length) return '<div style="text-align:center;padding:30px;color:var(--gray);font-size:13px">لا توجد مجموعات في هذا الفلتر</div>';
+
+    return groups.map(og => {
+        const gi = op.groups.indexOf(og);
+        const g  = GROUPS.find(x => x.id === og.groupId);
+        if (!g) return '';
+
+        const levels = {};
+        g.items.forEach(it => {
+            if (!levels[it.level]) levels[it.level] = [];
+            levels[it.level].push(it);
+        });
+
+        const sCls = { done: 'bought', partial: 'partial', pending: 'pending' }[og.status];
+        const sTxt = { done: '✅ تم الشراء', partial: '⚠️ جزئي', pending: '⏳ لم يشترى' }[og.status];
+        const closed = op.closed;
+
+        let html = `<div class="op-group-item" id="opg-${op.id}-${gi}">
+        <div class="op-group-header">
+            <div class="op-group-name">${g.image} ${g.name}</div>
+            <span class="op-group-status ${sCls}" id="opgs-${op.id}-${gi}">${sTxt}</span>
+        </div>`;
+
+        Object.keys(levels).sort().forEach(lvl => {
+            const info = LEVEL_INFO[lvl];
+            html += `<div style="font-size:10px;font-weight:700;color:${info.color};background:${info.bg};padding:4px 10px;border-radius:8px;margin-bottom:6px;display:inline-block;margin-top:4px">${info.name}</div>`;
+            levels[lvl].forEach(item => {
+                const p     = og.purchases ? (og.purchases[item.code] || {}) : {};
+                const state = p.state || 'none'; // 'full' | 'partial' | 'unavail' | 'none'
+                const qty   = p.qty || 0;
+                const dis   = closed ? 'pointer-events:none;opacity:0.65;' : '';
+
+                html += `
+                <div class="buy-row" style="${dis}">
+                    <div class="buy-row-info">
+                        <div class="buy-row-name">${item.brand} · ${item.brandRef}</div>
+                        <div class="buy-row-meta">كود: ${item.code} | مطلوب: ${item.needed} | ${item.lastPrice} ج</div>
+                    </div>
+                    <div class="buy-row-actions">
+                        <button class="buy-btn btn-full ${state==='full'?'sel':''}"
+                            onclick="setBuyState('${op.id}',${gi},'${item.code}','full',this)">✅ تم الشراء</button>
+                        <button class="buy-btn btn-partial ${state==='partial'?'sel':''}"
+                            onclick="setBuyState('${op.id}',${gi},'${item.code}','partial',this)">⚠️ جزئي</button>
+                        <button class="buy-btn btn-none ${state==='unavail'?'sel':''}"
+                            onclick="setBuyState('${op.id}',${gi},'${item.code}','unavail',this)">❌ غير متوفر</button>
+                        <div class="qty-box ${state==='partial'?'show':''}" id="qbox-${op.id}-${gi}-${item.code}">
+                            <button class="qty-step" onclick="stepQty('${op.id}',${gi},'${item.code}',-1)">−</button>
+                            <input type="number" min="0" value="${qty}"
+                                oninput="setQty('${op.id}',${gi},'${item.code}',this.value)">
+                            <button class="qty-step" onclick="stepQty('${op.id}',${gi},'${item.code}',1)">+</button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+        });
+
+        html += `</div>`;
+        return html;
+    }).join('');
 }
 
-function recalcGroupStatus(op, groupIndex) {
-    const og = op.groups[groupIndex];
-    const g = GROUPS.find(x => x.id === og.groupId);
+// ── buy state ──
+function setBuyState(opId, gi, code, newState, btn) {
+    const op = operations.find(o => o.id === opId);
+    if (!op || op.closed) return;
+    if (!op.groups[gi].purchases) op.groups[gi].purchases = {};
+    const p = op.groups[gi].purchases[code] || {};
+    // toggle off if already selected
+    p.state = (p.state === newState) ? 'none' : newState;
+    if (p.state !== 'partial') p.qty = 0;
+    op.groups[gi].purchases[code] = p;
+
+    // update buttons in same buy-row
+    const row = btn.closest('.buy-row');
+    row.querySelectorAll('.buy-btn').forEach(b => b.classList.remove('sel'));
+    if (p.state !== 'none') btn.classList.add('sel');
+
+    // show/hide qty box
+    const qbox = document.getElementById(`qbox-${opId}-${gi}-${code}`);
+    if (qbox) qbox.classList.toggle('show', p.state === 'partial');
+
+    recalcGroupStatus(op, gi);
+    updateGroupBadge(op, gi);
+    autoSave();
+}
+
+function stepQty(opId, gi, code, d) {
+    const op = operations.find(o => o.id === opId);
+    if (!op || op.closed) return;
+    if (!op.groups[gi].purchases) op.groups[gi].purchases = {};
+    const p = op.groups[gi].purchases[code] || {};
+    p.qty = Math.max(0, (p.qty || 0) + d);
+    op.groups[gi].purchases[code] = p;
+    const inp = document.querySelector(`#qbox-${opId}-${gi}-${code} input`);
+    if (inp) inp.value = p.qty;
+    recalcGroupStatus(op, gi); updateGroupBadge(op, gi); autoSave();
+}
+
+function setQty(opId, gi, code, val) {
+    const op = operations.find(o => o.id === opId);
+    if (!op || op.closed) return;
+    if (!op.groups[gi].purchases) op.groups[gi].purchases = {};
+    const p = op.groups[gi].purchases[code] || {};
+    p.qty = Math.max(0, parseInt(val) || 0);
+    op.groups[gi].purchases[code] = p;
+    recalcGroupStatus(op, gi); updateGroupBadge(op, gi); autoSave();
+}
+
+function recalcGroupStatus(op, gi) {
+    const og = op.groups[gi];
+    const g  = GROUPS.find(x => x.id === og.groupId);
     if (!g) return;
     const purchases = og.purchases || {};
-    let anyBought = false, allDone = true;
+    let anyDone = false, allHandled = true;
     g.items.forEach(item => {
         const p = purchases[item.code] || {};
-        if (p.qty > 0) anyBought = true;
-        if (!p.notFound && (!p.qty || p.qty < 1)) allDone = false;
+        if (p.state === 'full')                       anyDone = true;
+        else if (p.state === 'partial' && p.qty > 0) anyDone = true;
+        else if (p.state !== 'unavail')              allHandled = false;
     });
-    og.status = allDone ? 'done' : (anyBought ? 'partial' : 'pending');
+    og.status = allHandled ? 'done' : (anyDone ? 'partial' : 'pending');
 }
 
-function saveOpProgress(opId) {
-    saveOps();
-    renderHomeOps();
-    alert('✅ تم حفظ التقدم');
+function updateGroupBadge(op, gi) {
+    const og    = op.groups[gi];
+    const badge = document.getElementById(`opgs-${op.id}-${gi}`);
+    if (!badge) return;
+    const cls = { done: 'bought', partial: 'partial', pending: 'pending' }[og.status];
+    const txt = { done: '✅ تم الشراء', partial: '⚠️ جزئي', pending: '⏳ لم يشترى' }[og.status];
+    badge.className = `op-group-status ${cls}`;
+    badge.textContent = txt;
 }
 
-function closeOperation(opId) {
-    if (!confirm('هل تريد إغلاق هذه العملية؟')) return;
+// ── end operation ──
+function endOperation(opId) {
+    const ok = confirm('⚠️ تنبيه: سيتم إنهاء العملية ولن تتمكن من التعديل فيها مجدداً.\nهل أنت متأكد؟');
+    if (!ok) return;
     const op = operations.find(o => o.id === opId);
     if (op) { op.closed = true; op.closedAt = new Date().toISOString(); }
     saveOps();
     renderOpsList();
+    renderHomeOps();
     goBack('opDetailPage', 'opsPage');
 }
 
 // =========================================================
-// NEW OPERATION MODAL
+// NEW OPERATION MODAL — auto-name, note optional, critical only
 // =========================================================
 function openNewOpModal() {
-    const shortage = GROUPS.filter(g => g.status !== 'success');
-    const sel = document.getElementById('opGroupSelector');
-    sel.innerHTML = shortage.map(g => `
+    // Only show critical groups in selector
+    const shortage = GROUPS.filter(g => g.status === 'critical');
+    document.getElementById('opGroupSelector').innerHTML = shortage.map(g => `
     <label style="display:flex;align-items:center;gap:10px;background:#f5f7fa;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer">
         <input type="checkbox" value="${g.id}" checked style="width:18px;height:18px;accent-color:var(--primary)">
         <div>
             <div style="font-weight:700;font-size:14px">${g.image} ${g.name}</div>
-            <div style="font-size:11px;color:var(--gray)">ناقص: ${g.needed} — ${g.items.length} أصناف</div>
+            <div style="font-size:11px;color:var(--gray)">${g.dept} — ناقص: ${g.needed} — ${g.items.length} أصناف</div>
         </div>
     </label>`).join('');
-    document.getElementById('opNameInput').value = '';
     document.getElementById('opNoteInput').value = '';
     document.getElementById('newOpModal').classList.add('open');
 }
 
 function createNewOp() {
-    const name = document.getElementById('opNameInput').value.trim();
-    if (!name) { alert('اكتب اسم العملية أولاً'); return; }
+    const note    = document.getElementById('opNoteInput').value.trim();
     const checked = [...document.querySelectorAll('#opGroupSelector input:checked')].map(c => c.value);
     if (!checked.length) { alert('اختر مجموعة واحدة على الأقل'); return; }
-    const op = {
+
+    // auto name: date + time [+ note]
+    const now     = new Date();
+    const datePart = now.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' });
+    const timePart = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    const autoName = note ? `${datePart} ${timePart} — ${note}` : `${datePart} ${timePart}`;
+
+    operations.unshift({
         id: 'OP' + Date.now(),
-        name: name,
-        note: document.getElementById('opNoteInput').value.trim(),
-        createdAt: new Date().toISOString(),
+        name: autoName,
+        note: note,
+        createdAt: now.toISOString(),
         closed: false,
         groups: checked.map(gid => ({ groupId: gid, status: 'pending', purchases: {} }))
-    };
-    operations.unshift(op);
+    });
     saveOps();
     closeModal('newOpModal');
     renderOpsList();
@@ -900,25 +972,18 @@ function createNewOp() {
 }
 
 // =========================================================
-// MODAL HELPERS
+// MODAL / SETTINGS / UTILS
 // =========================================================
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function closeModalIfOverlay(event, id) { if (event.target === event.currentTarget) closeModal(id); }
+function closeModalIfOverlay(e, id) { if (e.target === e.currentTarget) closeModal(id); }
 
-// =========================================================
-// SETTINGS
-// =========================================================
 function updateSettingsInfo() {
     const el = document.getElementById('localDataInfo');
     if (el) el.textContent = operations.length ? `${operations.length} عمليات مخزنة` : 'لا توجد عمليات';
 }
 
-// =========================================================
-// UTILS
-// =========================================================
 function formatDate(iso) {
-    const d = new Date(iso);
-    return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    return new Date(iso).toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 </script>
 </body>
