@@ -316,6 +316,12 @@
     <div id="opDetailContent"></div>
 </div>
 
+<!-- ===== OP GROUP PURCHASE PAGE ===== -->
+<div id="opGroupPage" class="container">
+    <button class="back-btn" id="opGroupBackBtn" onclick="goBack('opGroupPage','opDetailPage')">← رجوع للعملية</button>
+    <div id="opGroupContent"></div>
+</div>
+
 <!-- ===== SETTINGS PAGE ===== -->
 <div id="settingsPage" class="container">
     <h2 style="font-family:'Tajawal'; font-size:19px; font-weight:800; margin-bottom:18px">الإعدادات</h2>
@@ -367,8 +373,8 @@ const GROUPS = [
         id: 'G001', name: 'دينامو اكتروس 80 امبير', mercedesRef: 'A 007 154 92 02',
         dept: 'كهرباء', totalStock: 3, minStock: 10, needed: 15, status: 'critical', image: '⚡',
         items: [
-            { code: '2488', brand: 'BOSCH',    brandRef: '0 124 555 168', level: 3, current: 2, min: 5, needed: 3, lastSupplier: 'BOTCH', lastPrice: 850 },
-            { code: '2489', brand: 'HELLA',    brandRef: 'CA 1330',        level: 2, current: 1, min: 3, needed: 2, lastSupplier: ' TRUCKTEC',  lastPrice: 920 },
+            { code: '2488', brand: 'BOSCH',    brandRef: '0 124 555 168', level: 3, current: 2, min: 5, needed: 3, lastSupplier: ' BOTCH', lastPrice: 850 },
+            { code: '2489', brand: 'HELLA',    brandRef: 'CA 1330',        level: 2, current: 1, min: 3, needed: 2, lastSupplier: 'TRUCKTECK ',  lastPrice: 920 },
             { code: '2490', brand: 'SINO',     brandRef: 'SN-D80',         level: 4, current: 0, min: 2, needed: 2, lastSupplier: '—',            lastPrice: 320 },
         ]
     },
@@ -377,41 +383,41 @@ const GROUPS = [
         dept: 'كهرباء', totalStock: 11, minStock: 10, needed: 8, status: 'warning', image: '🔧',
         items: [
             { code: '2563', brand: 'BOSCH',    brandRef: 'F 00M A45 253', level: 3, current: 6, min: 5, needed: 4, lastSupplier: 'BOTCH', lastPrice: 180 },
-            { code: '2564', brand: 'TRUCKTEC', brandRef: '01.17.072',     level: 2, current: 5, min: 5, needed: 4, lastSupplier: 'TRUCKTEC',        lastPrice: 210 },
+            { code: '2564', brand: 'TRUCKTEC', brandRef: '01.17.072',     level: 2, current: 5, min: 5, needed: 4, lastSupplier: 'TRUCKTECK',        lastPrice: 210 },
         ]
     },
     {
         id: 'G003', name: 'بخاخ ديزل اكتروس كامل', mercedesRef: '0 432 191 242',
         dept: 'وقود', totalStock: 6, minStock: 10, needed: 20, status: 'critical', image: '⛽',
         items: [
-            { code: '17976', brand: 'BOSCH',  brandRef: '0 432 191 242', level: 3, current: 3, min: 4, needed: 1, lastSupplier: 'BOTCH', lastPrice: 1200 },
-            { code: '29708', brand: 'BOSCH',  brandRef: '0 432 191 268', level: 3, current: 2, min: 3, needed: 1, lastSupplier: ' TRUCKTECK', lastPrice: 1150 },
-            { code: '24966', brand: 'BRASIL', brandRef: 'P596',          level: 4, current: 1, min: 3, needed: 2, lastSupplier: ' BOTCH',       lastPrice: 480  },
+            { code: '17976', brand: 'BOSCH',  brandRef: '0 432 191 242', level: 3, current: 3, min: 4, needed: 1, lastSupplier: ' TRUCKTECK', lastPrice: 1200 },
+            { code: '29708', brand: 'BOSCH',  brandRef: '0 432 191 268', level: 3, current: 2, min: 3, needed: 1, lastSupplier: ' BOTCH', lastPrice: 1150 },
+            { code: '24966', brand: 'BRASIL', brandRef: 'P596',          level: 4, current: 1, min: 3, needed: 2, lastSupplier: 'TRUCKTECK ',       lastPrice: 480  },
         ]
     },
     {
         id: 'G004', name: 'طرمبة دركسيون ألمنيوم', mercedesRef: 'A 934 460 10 80',
         dept: 'تعليق', totalStock: 3, minStock: 8, needed: 12, status: 'critical', image: '🔩',
         items: [
-            { code: '12505', brand: 'BOSCH',    brandRef: 'KS00 000 431', level: 3, current: 2, min: 4, needed: 2, lastSupplier: 'BOTCH', lastPrice: 2100 },
-            { code: '12506', brand: 'TRUCKTEC', brandRef: '85.37.010',    level: 2, current: 1, min: 4, needed: 3, lastSupplier: 'TRUCKTECK',       lastPrice: 2350 },
+            { code: '12505', brand: 'BOSCH',    brandRef: 'KS00 000 431', level: 3, current: 2, min: 4, needed: 2, lastSupplier: ' TRUCKTEC', lastPrice: 2100 },
+            { code: '12506', brand: 'TRUCKTEC', brandRef: '85.37.010',    level: 2, current: 1, min: 4, needed: 3, lastSupplier: 'BOTCH',       lastPrice: 2350 },
         ]
     },
     {
         id: 'G005', name: 'سير مروحة عايدي مشرش', mercedesRef: '1 987 947 753',
         dept: 'تبريد', totalStock: 18, minStock: 15, needed: 5, status: 'warning', image: '🌀',
         items: [
-            { code: '4231',  brand: 'BOSCH', brandRef: '1 987 947 753', level: 3, current: 8, min: 6, needed: 3, lastSupplier: 'TRUCKTCK', lastPrice: 95  },
-            { code: '17111', brand: 'GATES', brandRef: '9PK2871',       level: 2, current: 5, min: 5, needed: 3, lastSupplier: 'TRUCKTCK',  lastPrice: 110 },
-            { code: '17113', brand: 'SINO',  brandRef: 'BM-9PK',        level: 4, current: 5, min: 4, needed: 2, lastSupplier: 'BOTCH',       lastPrice: 42  },
+            { code: '4231',  brand: 'BOSCH', brandRef: '1 987 947 753', level: 3, current: 8, min: 6, needed: 3, lastSupplier: ' BOTCH', lastPrice: 95  },
+            { code: '17111', brand: 'GATES', brandRef: '9PK2871',       level: 2, current: 5, min: 5, needed: 3, lastSupplier: ' TRUCKTECk',  lastPrice: 110 },
+            { code: '17113', brand: 'SINO',  brandRef: 'BM-9PK',        level: 4, current: 5, min: 4, needed: 2, lastSupplier: ' BOTCH',       lastPrice: 42  },
         ]
     },
     {
         id: 'G006', name: 'فلتر عطاس اكتروس MP3', mercedesRef: 'A 000 835 76 47',
         dept: 'فلاتر', totalStock: 25, minStock: 15, needed: 0, status: 'success', image: '🔵',
         items: [
-            { code: '16587', brand: 'KNORR', brandRef: 'K102196',       level: 2, current: 15, min: 8, needed: 0, lastSupplier: 'BOTCH', lastPrice: 65 },
-            { code: '16588', brand: 'WABCO', brandRef: '432 901 228 2', level: 2, current: 10, min: 7, needed: 0, lastSupplier: ' TRUCKTECK', lastPrice: 72 },
+            { code: '16587', brand: 'KNORR', brandRef: 'K102196',       level: 2, current: 15, min: 8, needed: 0, lastSupplier: 'الشرق للقطع', lastPrice: 65 },
+            { code: '16588', brand: 'WABCO', brandRef: '432 901 228 2', level: 2, current: 10, min: 7, needed: 0, lastSupplier: 'الشرق للقطع', lastPrice: 72 },
         ]
     },
     {
@@ -771,93 +777,163 @@ function opFStock(opId, stock, btn) {
 }
 
 function buildOpGroups(op) {
-    // Only critical groups go into operations
+    // Only critical + zero groups show in operations
     let groups = op.groups.filter(og => {
         const g = GROUPS.find(x => x.id === og.groupId);
         if (!g) return false;
-        // dept filter
         if (_opFilter.dept !== 'كل الأقسام' && g.dept !== _opFilter.dept) return false;
-        // stock filter
         if (_opFilter.stock === 'zero')     return g.items.some(it => it.current === 0);
         if (_opFilter.stock === 'critical') return g.status === 'critical';
-        return true; // 'all'
+        return true;
     });
 
     if (!groups.length) return '<div style="text-align:center;padding:30px;color:var(--gray);font-size:13px">لا توجد مجموعات في هذا الفلتر</div>';
 
+    // Render as tap-to-open CARDS (like group list)
     return groups.map(og => {
         const gi = op.groups.indexOf(og);
         const g  = GROUPS.find(x => x.id === og.groupId);
         if (!g) return '';
 
-        const levels = {};
-        g.items.forEach(it => {
-            if (!levels[it.level]) levels[it.level] = [];
-            levels[it.level].push(it);
-        });
-
         const sCls = { done: 'bought', partial: 'partial', pending: 'pending' }[og.status];
         const sTxt = { done: '✅ تم الشراء', partial: '⚠️ جزئي', pending: '⏳ لم يشترى' }[og.status];
-        const closed = op.closed;
 
-        let html = `<div class="op-group-item" id="opg-${op.id}-${gi}">
-        <div class="op-group-header">
-            <div class="op-group-name">${g.image} ${g.name}</div>
-            <span class="op-group-status ${sCls}" id="opgs-${op.id}-${gi}">${sTxt}</span>
-        </div>`;
+        // count items per level for chips
+        const lvlCounts = {};
+        g.items.forEach(it => { lvlCounts[it.level] = (lvlCounts[it.level]||0)+1; });
+        const lvlChips = Object.entries(lvlCounts).map(([l,c]) =>
+            `<span style="background:${LEVEL_INFO[l].bg};color:${LEVEL_INFO[l].color};padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;">${LEVEL_INFO[l].name} ×${c}</span>`
+        ).join('');
 
-        Object.keys(levels).sort().forEach(lvl => {
-            const info = LEVEL_INFO[lvl];
-            html += `<div style="font-size:10px;font-weight:700;color:${info.color};background:${info.bg};padding:4px 10px;border-radius:8px;margin-bottom:6px;display:inline-block;margin-top:4px">${info.name}</div>`;
-            levels[lvl].forEach(item => {
-                const p     = og.purchases ? (og.purchases[item.code] || {}) : {};
-                const state = p.state || 'none'; // 'full' | 'partial' | 'unavail' | 'none'
-                const qty   = p.qty || 0;
-                const dis   = closed ? 'pointer-events:none;opacity:0.65;' : '';
+        // progress within this group
+        const total = g.items.length;
+        const handled = g.items.filter(it => {
+            const p = (og.purchases||{})[it.code]||{};
+            return p.state === 'full' || p.state === 'partial' || p.state === 'unavail';
+        }).length;
+        const pct = total ? Math.round(handled/total*100) : 0;
 
-                html += `
-                <div class="buy-row" style="${dis}">
-                    <div class="buy-row-info">
-                        <div class="buy-row-name">${item.brand} · ${item.brandRef}</div>
-                        <div class="buy-row-meta">كود: ${item.code} | مطلوب: ${item.needed} | ${item.lastPrice} ج</div>
-                    </div>
-                    <div class="buy-row-actions">
-                        <button class="buy-btn btn-full ${state==='full'?'sel':''}"
-                            onclick="setBuyState('${op.id}',${gi},'${item.code}','full',this)">✅ تم الشراء</button>
-                        <button class="buy-btn btn-partial ${state==='partial'?'sel':''}"
-                            onclick="setBuyState('${op.id}',${gi},'${item.code}','partial',this)">⚠️ جزئي</button>
-                        <button class="buy-btn btn-none ${state==='unavail'?'sel':''}"
-                            onclick="setBuyState('${op.id}',${gi},'${item.code}','unavail',this)">❌ غير متوفر</button>
-                        <div class="qty-box ${state==='partial'?'show':''}" id="qbox-${op.id}-${gi}-${item.code}">
-                            <button class="qty-step" onclick="stepQty('${op.id}',${gi},'${item.code}',-1)">−</button>
-                            <input type="number" min="0" value="${qty}"
-                                oninput="setQty('${op.id}',${gi},'${item.code}',this.value)">
-                            <button class="qty-step" onclick="stepQty('${op.id}',${gi},'${item.code}',1)">+</button>
+        const cardBorder = { done:'var(--success)', partial:'var(--warning)', pending:'var(--critical)' }[og.status];
+
+        return `
+        <div class="group-card" style="border-right-color:${cardBorder};cursor:pointer"
+             onclick="openOpGroupPage('${op.id}',${gi})">
+            <div class="group-card-body">
+                <div class="group-card-header">
+                    <div>
+                        <div style="font-size:11px;color:var(--primary);font-weight:700;margin-bottom:4px">
+                            ${g.image} ${g.id} · ${g.dept}
                         </div>
+                        <div class="group-name">${g.name}</div>
                     </div>
-                </div>`;
-            });
-        });
-
-        html += `</div>`;
-        return html;
+                    <span class="op-group-status ${sCls}" style="font-size:11px;padding:4px 10px;border-radius:8px;font-weight:700;white-space:nowrap">${sTxt}</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${lvlChips}</div>
+                <div class="group-stats">
+                    <div class="gstat"><span>الأصناف</span><strong>${total}</strong></div>
+                    <div class="gstat"><span>تم التسجيل</span><strong style="color:var(--primary)">${handled}</strong></div>
+                    <div class="gstat"><span>التقدم</span><strong style="color:${pct===100?'var(--success)':'var(--gray)'}">${pct}%</strong></div>
+                </div>
+            </div>
+        </div>`;
     }).join('');
 }
 
-// ── buy state ──
+// ── Open individual group purchase page ──
+function openOpGroupPage(opId, gi) {
+    const op = operations.find(o => o.id === opId);
+    if (!op) return;
+    const og = op.groups[gi];
+    const g  = GROUPS.find(x => x.id === og.groupId);
+    if (!g) return;
+
+    const closed = op.closed;
+    const levels = {};
+    g.items.forEach(it => {
+        if (!levels[it.level]) levels[it.level] = [];
+        levels[it.level].push(it);
+    });
+
+    const sCls = { done:'bought', partial:'partial', pending:'pending' }[og.status];
+    const sTxt = { done:'✅ تم الشراء', partial:'⚠️ جزئي', pending:'⏳ لم يشترى' }[og.status];
+
+    let html = `
+    <div class="group-info-card" style="margin-bottom:16px">
+        <div style="font-size:12px;opacity:0.8;margin-bottom:4px">${g.image} ${g.id} · ${g.dept}</div>
+        <div style="font-family:'Tajawal';font-size:18px;font-weight:800;margin-bottom:6px">${g.name}</div>
+        <span class="op-group-status ${sCls}" style="font-size:12px;padding:5px 12px;border-radius:8px;font-weight:700;display:inline-block">${sTxt}</span>
+        <div class="group-info-grid" style="margin-top:12px">
+            <div class="info-item"><div class="lbl">رقم مرسيدس</div><div class="val">${g.mercedesRef}</div></div>
+            <div class="info-item"><div class="lbl">عدد الأصناف</div><div class="val">${g.items.length} صنف</div></div>
+        </div>
+    </div>`;
+
+    Object.keys(levels).sort().forEach(lvl => {
+        const info = LEVEL_INFO[lvl];
+        html += `
+        <div class="level-section">
+            <div class="level-header" style="background:${info.bg}">
+                <div class="level-dot" style="background:${info.color}"></div>
+                <span class="level-title" style="color:${info.color}">${info.name}</span>
+            </div>`;
+
+        levels[lvl].forEach(item => {
+            const p     = og.purchases ? (og.purchases[item.code]||{}) : {};
+            const state = p.state || 'none';
+            const qty   = p.qty || 0;
+            const dis   = closed ? 'pointer-events:none;opacity:0.65;' : '';
+
+            html += `
+            <div class="item-row" style="margin-bottom:10px">
+                <div class="item-row-top">
+                    <span class="item-code">${item.code}</span>
+                    <span class="item-brand-badge" style="background:${info.bg};color:${info.color}">${item.brand}</span>
+                </div>
+                <div class="item-ref-num" style="margin-bottom:8px">REF: ${item.brandRef}</div>
+                <div class="item-stock-row" style="margin-bottom:10px">
+                    <div class="stock-chip"><span>الكمية المطلوبة</span><strong style="color:var(--primary)">${item.needed}</strong></div>
+                    <div class="stock-chip"><span>آخر مورد</span><strong style="font-size:11px">${item.lastSupplier}</strong></div>
+                    <div class="stock-chip"><span>سعر الشراء</span><strong style="color:var(--primary)">${item.lastPrice} ج</strong></div>
+                </div>
+                <div class="buy-row-actions" style="${dis}display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                    <button class="buy-btn btn-full ${state==='full'?'sel':''}"
+                        onclick="setBuyState('${op.id}',${gi},'${item.code}','full',this)">✅ تم الشراء</button>
+                    <button class="buy-btn btn-partial ${state==='partial'?'sel':''}"
+                        onclick="setBuyState('${op.id}',${gi},'${item.code}','partial',this)">⚠️ جزئي</button>
+                    <button class="buy-btn btn-none ${state==='unavail'?'sel':''}"
+                        onclick="setBuyState('${op.id}',${gi},'${item.code}','unavail',this)">❌ غير متوفر</button>
+                    <div class="qty-box ${state==='partial'?'show':''}" id="qbox-${op.id}-${gi}-${item.code}">
+                        <button class="qty-step" onclick="stepQty('${op.id}',${gi},'${item.code}',-1)">−</button>
+                        <input type="number" min="0" value="${qty}"
+                            oninput="setQty('${op.id}',${gi},'${item.code}',this.value)">
+                        <button class="qty-step" onclick="stepQty('${op.id}',${gi},'${item.code}',1)">+</button>
+                    </div>
+                </div>
+            </div>`;
+        });
+
+        html += `</div>`;
+    });
+
+    document.getElementById('opGroupContent').innerHTML = html;
+    document.getElementById('opGroupBackBtn').setAttribute('onclick', `goBackFromOpGroup('${op.id}')`);
+    document.querySelectorAll('.container').forEach(p => p.style.display = 'none');
+    document.getElementById('opGroupPage').style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
 function setBuyState(opId, gi, code, newState, btn) {
     const op = operations.find(o => o.id === opId);
     if (!op || op.closed) return;
     if (!op.groups[gi].purchases) op.groups[gi].purchases = {};
     const p = op.groups[gi].purchases[code] || {};
-    // toggle off if already selected
     p.state = (p.state === newState) ? 'none' : newState;
     if (p.state !== 'partial') p.qty = 0;
     op.groups[gi].purchases[code] = p;
 
-    // update buttons in same buy-row
-    const row = btn.closest('.buy-row');
-    row.querySelectorAll('.buy-btn').forEach(b => b.classList.remove('sel'));
+    // update sibling buy buttons — find the actions container
+    const actionsDiv = btn.closest('.buy-row-actions') || btn.parentElement;
+    actionsDiv.querySelectorAll('.buy-btn').forEach(b => b.classList.remove('sel'));
     if (p.state !== 'none') btn.classList.add('sel');
 
     // show/hide qty box
@@ -865,7 +941,6 @@ function setBuyState(opId, gi, code, newState, btn) {
     if (qbox) qbox.classList.toggle('show', p.state === 'partial');
 
     recalcGroupStatus(op, gi);
-    updateGroupBadge(op, gi);
     autoSave();
 }
 
@@ -878,7 +953,7 @@ function stepQty(opId, gi, code, d) {
     op.groups[gi].purchases[code] = p;
     const inp = document.querySelector(`#qbox-${opId}-${gi}-${code} input`);
     if (inp) inp.value = p.qty;
-    recalcGroupStatus(op, gi); updateGroupBadge(op, gi); autoSave();
+    recalcGroupStatus(op, gi); autoSave();
 }
 
 function setQty(opId, gi, code, val) {
@@ -888,7 +963,17 @@ function setQty(opId, gi, code, val) {
     const p = op.groups[gi].purchases[code] || {};
     p.qty = Math.max(0, parseInt(val) || 0);
     op.groups[gi].purchases[code] = p;
-    recalcGroupStatus(op, gi); updateGroupBadge(op, gi); autoSave();
+    recalcGroupStatus(op, gi); autoSave();
+}
+
+// goBack with optional refresh of op cards when returning from group purchase page
+function goBackFromOpGroup(opId) {
+    document.getElementById('opGroupPage').style.display = 'none';
+    document.getElementById('opDetailPage').style.display = 'block';
+    // refresh the cards so status badges update
+    const op = operations.find(o => o.id === opId);
+    if (op) document.getElementById('opGroupsContainer').innerHTML = buildOpGroups(op);
+    window.scrollTo(0, 0);
 }
 
 function recalcGroupStatus(op, gi) {
@@ -904,16 +989,6 @@ function recalcGroupStatus(op, gi) {
         else if (p.state !== 'unavail')              allHandled = false;
     });
     og.status = allHandled ? 'done' : (anyDone ? 'partial' : 'pending');
-}
-
-function updateGroupBadge(op, gi) {
-    const og    = op.groups[gi];
-    const badge = document.getElementById(`opgs-${op.id}-${gi}`);
-    if (!badge) return;
-    const cls = { done: 'bought', partial: 'partial', pending: 'pending' }[og.status];
-    const txt = { done: '✅ تم الشراء', partial: '⚠️ جزئي', pending: '⏳ لم يشترى' }[og.status];
-    badge.className = `op-group-status ${cls}`;
-    badge.textContent = txt;
 }
 
 // ── end operation ──
